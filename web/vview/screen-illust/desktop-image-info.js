@@ -135,7 +135,13 @@ export default class DesktopImageInfo extends Widget
 
         <vv-container class=tag-list-container></vv-container>
 
-        <div class=description></div>
+        <div
+            class=description
+            contenteditable=plaintext-only spellcheck=off
+            onbeforeinput="return false"
+            onpaste="return false"
+            ondrop="return false"
+        ></div>
     </div>
 </div>
         `});
