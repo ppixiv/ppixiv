@@ -1,5 +1,16 @@
 import { helpers } from '/vview/misc/helpers.js';
 
+// Return true if Pixiv requires a recaptcha token to follow users on this account.
+//
+// Pixiv's page data lists A/B tests by name and also by the first 7 hex digits of the
+// name's SHA-1, and Pixiv's own scripts now only look at the hashed key: "7f18dc2" is
+// sha1("recaptcha_follow_user").  Check both, so we don't depend on the name being sent.
+export function requiredForFollows()
+{
+    let pixivTests = ppixiv.pixivInfo?.pixivTests;
+    return Boolean(pixivTests?.recaptcha_follow_user || pixivTests?.["7f18dc2"]);
+}
+
 let loadPromise = null;
 export function load()
 {
@@ -12,7 +23,7 @@ async function loadInner()
 {
     // Pixiv only uses recaptcha for some users.  Only load recaptcha if it's
     // actually needed.
-    if(!ppixiv.pixivInfo?.pixivTests?.recaptcha_follow_user)
+    if(!requiredForFollows())
         return;
 
     if(!ppixiv.pixivInfo?.recaptchaKey)

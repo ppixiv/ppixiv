@@ -409,7 +409,7 @@ export default class Actions
 
         // Pixiv enables recaptcha for follows only for some users.  If it's enabled for this user,
         // get a token for the follow.
-        let useRecaptcha = ppixiv.pixivInfo?.pixivTests?.recaptcha_follow_user;
+        let useRecaptcha = Recaptcha.requiredForFollows();
         if(useRecaptcha)
         {
             console.log("Requesting recaptcha token for follow");
