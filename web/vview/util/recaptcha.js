@@ -8,11 +8,19 @@ export function load()
     return loadPromise;
 }
 
+// pixivTests keys are hashes of test keys.  These seem to be A/B tests that
+// are only enabled for some users.  Older versions of the site stored these
+// as keys; newer versions mask them.  7f18dc2 is just sha1("recaptcha_follow_user")[0:7].
+export function isRequiredForFollows()
+{
+    let tests = ppixiv.pixivInfo?.pixivTests;
+    return tests?.['recaptcha_follow_user'] || tests?.['7f18dc2'];
+}
+
 async function loadInner()
 {
-    // Pixiv only uses recaptcha for some users.  Only load recaptcha if it's
-    // actually needed.
-    if(!ppixiv.pixivInfo?.pixivTests?.recaptcha_follow_user)
+    // Only load recaptcha if it's actually needed.
+    if(!isRequiredForFollows())
         return;
 
     if(!ppixiv.pixivInfo?.recaptchaKey)
